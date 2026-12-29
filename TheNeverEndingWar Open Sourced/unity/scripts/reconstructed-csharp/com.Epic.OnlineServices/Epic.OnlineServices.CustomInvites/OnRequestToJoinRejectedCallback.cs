@@ -1,0 +1,5 @@
+
+namespace Epic.OnlineServices.CustomInvites;
+
+[Token(Token = "0x2000656")]
+public delegate void OnRequestToJoinRejectedCallback(ref OnRequestToJoinRejectedCallbackInfo data);

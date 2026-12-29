@@ -1,0 +1,28 @@
+using System;
+using Cpp2ILInjected;
+
+namespace Epic.OnlineServices.UI;
+
+[Token(Token = "0x2000060")]
+internal struct GetFriendsExclusiveInputOptionsInternal : ISettable<GetFriendsExclusiveInputOptions>, IDisposable
+{
+	[Token(Token = "0x4000206")]
+	[FieldOffset(Offset = "0x0")]
+	private int m_ApiVersion;
+
+	[Token(Token = "0x4000207")]
+	[FieldOffset(Offset = "0x8")]
+	private IntPtr m_LocalUserId;
+
+	[Token(Token = "0x6000437")]
+	[Address(RVA = "0x1B4A8D4", Offset = "0x1B468D4", Length = "0x78")]
+	public void Set(ref GetFriendsExclusiveInputOptions other)
+	{
+	}
+
+	[Token(Token = "0x6000438")]
+	[Address(RVA = "0x1B4A94C", Offset = "0x1B4694C", Length = "0x54")]
+	public void Dispose()
+	{
+	}
+}

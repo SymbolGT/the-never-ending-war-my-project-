@@ -1,0 +1,28 @@
+using System;
+using Cpp2ILInjected;
+
+namespace Epic.OnlineServices.Connect;
+
+[Token(Token = "0x200068C")]
+internal struct CopyProductUserInfoOptionsInternal : ISettable<CopyProductUserInfoOptions>, IDisposable
+{
+	[Token(Token = "0x40011D1")]
+	[FieldOffset(Offset = "0x0")]
+	private int m_ApiVersion;
+
+	[Token(Token = "0x40011D2")]
+	[FieldOffset(Offset = "0x8")]
+	private IntPtr m_TargetUserId;
+
+	[Token(Token = "0x6001B94")]
+	[Address(RVA = "0x1BB10A4", Offset = "0x1BAD0A4", Length = "0x7C")]
+	public void Set(ref CopyProductUserInfoOptions other)
+	{
+	}
+
+	[Token(Token = "0x6001B95")]
+	[Address(RVA = "0x1BB1120", Offset = "0x1BAD120", Length = "0x58")]
+	public void Dispose()
+	{
+	}
+}

@@ -1,0 +1,3658 @@
+###### Class androidx.constraintlayout.core.motion.MotionPaths (androidx.constraintlayout.core.motion.MotionPaths)
+.class public Landroidx/constraintlayout/core/motion/MotionPaths;
+.super Ljava/lang/Object;
+.source "MotionPaths.java"
+
+# interfaces
+.implements Ljava/lang/Comparable;
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Ljava/lang/Object;",
+        "Ljava/lang/Comparable<",
+        "Landroidx/constraintlayout/core/motion/MotionPaths;",
+        ">;"
+    }
+.end annotation
+
+
+# static fields
+.field public static final CARTESIAN:I = 0x0
+
+.field public static final DEBUG:Z = false
+
+.field static final OFF_HEIGHT:I = 0x4
+
+.field static final OFF_PATH_ROTATE:I = 0x5
+
+.field static final OFF_POSITION:I = 0x0
+
+.field static final OFF_WIDTH:I = 0x3
+
+.field static final OFF_X:I = 0x1
+
+.field static final OFF_Y:I = 0x2
+
+.field public static final OLD_WAY:Z = false
+
+.field public static final PERPENDICULAR:I = 0x1
+
+.field public static final SCREEN:I = 0x2
+
+.field public static final TAG:Ljava/lang/String; = "MotionPaths"
+
+.field static names:[Ljava/lang/String;
+
+
+# instance fields
+.field customAttributes:Ljava/util/HashMap;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/HashMap<",
+            "Ljava/lang/String;",
+            "Landroidx/constraintlayout/core/motion/CustomVariable;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field height:F
+
+.field mAnimateCircleAngleTo:I
+
+.field mAnimateRelativeTo:I
+
+.field mDrawPath:I
+
+.field mKeyFrameEasing:Landroidx/constraintlayout/core/motion/utils/Easing;
+
+.field mMode:I
+
+.field mPathMotionArc:I
+
+.field mPathRotate:F
+
+.field mProgress:F
+
+.field mRelativeAngle:F
+
+.field mRelativeToController:Landroidx/constraintlayout/core/motion/Motion;
+
+.field mTempDelta:[D
+
+.field mTempValue:[D
+
+.field position:F
+
+.field time:F
+
+.field width:F
+
+.field x:F
+
+.field y:F
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .registers 6
+
+    .line 49
+    const-string v4, "height"
+
+    const-string v5, "pathRotate"
+
+    const-string v0, "position"
+
+    const-string v1, "x"
+
+    const-string v2, "y"
+
+    const-string v3, "width"
+
+    filled-new-array/range {v0 .. v5}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, Landroidx/constraintlayout/core/motion/MotionPaths;->names:[Ljava/lang/String;
+
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .registers 4
+
+    .line 69
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    const/4 v0, 0x0
+
+    .line 51
+    iput v0, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mDrawPath:I
+
+    const/high16 v1, 0x7fc00000    # Float.NaN
+
+    .line 58
+    iput v1, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mPathRotate:F
+
+    .line 59
+    iput v1, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mProgress:F
+
+    const/4 v2, -0x1
+
+    .line 60
+    iput v2, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mPathMotionArc:I
+
+    .line 61
+    iput v2, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mAnimateRelativeTo:I
+
+    .line 62
+    iput v1, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mRelativeAngle:F
+
+    const/4 v1, 0x0
+
+    .line 63
+    iput-object v1, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mRelativeToController:Landroidx/constraintlayout/core/motion/Motion;
+
+    .line 65
+    new-instance v1, Ljava/util/HashMap;
+
+    invoke-direct {v1}, Ljava/util/HashMap;-><init>()V
+
+    iput-object v1, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->customAttributes:Ljava/util/HashMap;
+
+    .line 66
+    iput v0, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mMode:I
+
+    const/16 v0, 0x12
+
+    .line 484
+    new-array v1, v0, [D
+
+    iput-object v1, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mTempValue:[D
+
+    .line 485
+    new-array v0, v0, [D
+
+    iput-object v0, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mTempDelta:[D
+
+    return-void
+.end method
+
+.method public constructor <init>(IILandroidx/constraintlayout/core/motion/key/MotionKeyPosition;Landroidx/constraintlayout/core/motion/MotionPaths;Landroidx/constraintlayout/core/motion/MotionPaths;)V
+    .registers 9
+
+    .line 125
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    const/4 v0, 0x0
+
+    .line 51
+    iput v0, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mDrawPath:I
+
+    const/high16 v1, 0x7fc00000    # Float.NaN
+
+    .line 58
+    iput v1, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mPathRotate:F
+
+    .line 59
+    iput v1, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mProgress:F
+
+    const/4 v2, -0x1
+
+    .line 60
+    iput v2, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mPathMotionArc:I
+
+    .line 61
+    iput v2, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mAnimateRelativeTo:I
+
+    .line 62
+    iput v1, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mRelativeAngle:F
+
+    const/4 v1, 0x0
+
+    .line 63
+    iput-object v1, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mRelativeToController:Landroidx/constraintlayout/core/motion/Motion;
+
+    .line 65
+    new-instance v1, Ljava/util/HashMap;
+
+    invoke-direct {v1}, Ljava/util/HashMap;-><init>()V
+
+    iput-object v1, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->customAttributes:Ljava/util/HashMap;
+
+    .line 66
+    iput v0, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mMode:I
+
+    const/16 v0, 0x12
+
+    .line 484
+    new-array v1, v0, [D
+
+    iput-object v1, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mTempValue:[D
+
+    .line 485
+    new-array v0, v0, [D
+
+    iput-object v0, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mTempDelta:[D
+
+    .line 126
+    iget v0, p4, Landroidx/constraintlayout/core/motion/MotionPaths;->mAnimateRelativeTo:I
+
+    if-eq v0, v2, :cond_31
+
+    .line 127
+    invoke-virtual/range {p0 .. p5}, Landroidx/constraintlayout/core/motion/MotionPaths;->initPolar(IILandroidx/constraintlayout/core/motion/key/MotionKeyPosition;Landroidx/constraintlayout/core/motion/MotionPaths;Landroidx/constraintlayout/core/motion/MotionPaths;)V
+
+    return-void
+
+    .line 130
+    :cond_31
+    iget v0, p3, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPositionType:I
+
+    const/4 v1, 0x1
+
+    if-eq v0, v1, :cond_41
+
+    const/4 v1, 0x2
+
+    if-eq v0, v1, :cond_3d
+
+    .line 139
+    invoke-virtual {p0, p3, p4, p5}, Landroidx/constraintlayout/core/motion/MotionPaths;->initCartesian(Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;Landroidx/constraintlayout/core/motion/MotionPaths;Landroidx/constraintlayout/core/motion/MotionPaths;)V
+
+    return-void
+
+    .line 132
+    :cond_3d
+    invoke-virtual/range {p0 .. p5}, Landroidx/constraintlayout/core/motion/MotionPaths;->initScreen(IILandroidx/constraintlayout/core/motion/key/MotionKeyPosition;Landroidx/constraintlayout/core/motion/MotionPaths;Landroidx/constraintlayout/core/motion/MotionPaths;)V
+
+    return-void
+
+    .line 135
+    :cond_41
+    invoke-virtual {p0, p3, p4, p5}, Landroidx/constraintlayout/core/motion/MotionPaths;->initPath(Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;Landroidx/constraintlayout/core/motion/MotionPaths;Landroidx/constraintlayout/core/motion/MotionPaths;)V
+
+    return-void
+.end method
+
+.method private diff(FF)Z
+    .registers 5
+
+    .line 293
+    invoke-static {p1}, Ljava/lang/Float;->isNaN(F)Z
+
+    move-result p0
+
+    const/4 v0, 0x1
+
+    const/4 v1, 0x0
+
+    if-nez p0, :cond_1d
+
+    invoke-static {p2}, Ljava/lang/Float;->isNaN(F)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_f
+
+    goto :goto_1d
+
+    :cond_f
+    sub-float/2addr p1, p2
+
+    .line 296
+    invoke-static {p1}, Ljava/lang/Math;->abs(F)F
+
+    move-result p0
+
+    const p1, 0x358637bd    # 1.0E-6f
+
+    cmpl-float p0, p0, p1
+
+    if-lez p0, :cond_1c
+
+    return v0
+
+    :cond_1c
+    return v1
+
+    .line 294
+    :cond_1d
+    :goto_1d
+    invoke-static {p1}, Ljava/lang/Float;->isNaN(F)Z
+
+    move-result p0
+
+    invoke-static {p2}, Ljava/lang/Float;->isNaN(F)Z
+
+    move-result p1
+
+    if-eq p0, p1, :cond_28
+
+    return v0
+
+    :cond_28
+    return v1
+.end method
+
+.method private static final xRotate(FFFFFF)F
+    .registers 6
+
+    sub-float/2addr p4, p2
+
+    sub-float/2addr p5, p3
+
+    mul-float/2addr p4, p1
+
+    mul-float/2addr p5, p0
+
+    sub-float/2addr p4, p5
+
+    add-float/2addr p4, p2
+
+    return p4
+.end method
+
+.method private static final yRotate(FFFFFF)F
+    .registers 6
+
+    sub-float/2addr p4, p2
+
+    sub-float/2addr p5, p3
+
+    mul-float/2addr p4, p0
+
+    mul-float/2addr p5, p1
+
+    add-float/2addr p4, p5
+
+    add-float/2addr p4, p3
+
+    return p4
+.end method
+
+
+# virtual methods
+.method public applyParameters(Landroidx/constraintlayout/core/motion/MotionWidget;)V
+    .registers 6
+
+    .line 892
+    iget-object v0, p1, Landroidx/constraintlayout/core/motion/MotionWidget;->motion:Landroidx/constraintlayout/core/motion/MotionWidget$Motion;
+
+    iget-object v0, v0, Landroidx/constraintlayout/core/motion/MotionWidget$Motion;->mTransitionEasing:Ljava/lang/String;
+
+    invoke-static {v0}, Landroidx/constraintlayout/core/motion/utils/Easing;->getInterpolator(Ljava/lang/String;)Landroidx/constraintlayout/core/motion/utils/Easing;
+
+    move-result-object v0
+
+    iput-object v0, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mKeyFrameEasing:Landroidx/constraintlayout/core/motion/utils/Easing;
+
+    .line 893
+    iget-object v0, p1, Landroidx/constraintlayout/core/motion/MotionWidget;->motion:Landroidx/constraintlayout/core/motion/MotionWidget$Motion;
+
+    iget v0, v0, Landroidx/constraintlayout/core/motion/MotionWidget$Motion;->mPathMotionArc:I
+
+    iput v0, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mPathMotionArc:I
+
+    .line 894
+    iget-object v0, p1, Landroidx/constraintlayout/core/motion/MotionWidget;->motion:Landroidx/constraintlayout/core/motion/MotionWidget$Motion;
+
+    iget v0, v0, Landroidx/constraintlayout/core/motion/MotionWidget$Motion;->mAnimateRelativeTo:I
+
+    iput v0, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mAnimateRelativeTo:I
+
+    .line 895
+    iget-object v0, p1, Landroidx/constraintlayout/core/motion/MotionWidget;->motion:Landroidx/constraintlayout/core/motion/MotionWidget$Motion;
+
+    iget v0, v0, Landroidx/constraintlayout/core/motion/MotionWidget$Motion;->mPathRotate:F
+
+    iput v0, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mPathRotate:F
+
+    .line 896
+    iget-object v0, p1, Landroidx/constraintlayout/core/motion/MotionWidget;->motion:Landroidx/constraintlayout/core/motion/MotionWidget$Motion;
+
+    iget v0, v0, Landroidx/constraintlayout/core/motion/MotionWidget$Motion;->mDrawPath:I
+
+    iput v0, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mDrawPath:I
+
+    .line 897
+    iget-object v0, p1, Landroidx/constraintlayout/core/motion/MotionWidget;->motion:Landroidx/constraintlayout/core/motion/MotionWidget$Motion;
+
+    iget v0, v0, Landroidx/constraintlayout/core/motion/MotionWidget$Motion;->mAnimateCircleAngleTo:I
+
+    iput v0, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mAnimateCircleAngleTo:I
+
+    .line 898
+    iget-object v0, p1, Landroidx/constraintlayout/core/motion/MotionWidget;->propertySet:Landroidx/constraintlayout/core/motion/MotionWidget$PropertySet;
+
+    iget v0, v0, Landroidx/constraintlayout/core/motion/MotionWidget$PropertySet;->mProgress:F
+
+    iput v0, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mProgress:F
+
+    const/4 v0, 0x0
+
+    .line 899
+    iput v0, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mRelativeAngle:F
+
+    .line 900
+    invoke-virtual {p1}, Landroidx/constraintlayout/core/motion/MotionWidget;->getCustomAttributeNames()Ljava/util/Set;
+
+    move-result-object v0
+
+    .line 901
+    invoke-interface {v0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    :cond_39
+    :goto_39
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_57
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/lang/String;
+
+    .line 902
+    invoke-virtual {p1, v1}, Landroidx/constraintlayout/core/motion/MotionWidget;->getCustomAttribute(Ljava/lang/String;)Landroidx/constraintlayout/core/motion/CustomVariable;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_39
+
+    .line 903
+    invoke-virtual {v2}, Landroidx/constraintlayout/core/motion/CustomVariable;->isContinuous()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_39
+
+    .line 904
+    iget-object v3, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->customAttributes:Ljava/util/HashMap;
+
+    invoke-virtual {v3, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    goto :goto_39
+
+    :cond_57
+    return-void
+.end method
+
+.method public compareTo(Landroidx/constraintlayout/core/motion/MotionPaths;)I
+    .registers 2
+
+    .line 887
+    iget p0, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->position:F
+
+    iget p1, p1, Landroidx/constraintlayout/core/motion/MotionPaths;->position:F
+
+    invoke-static {p0, p1}, Ljava/lang/Float;->compare(FF)I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public bridge synthetic compareTo(Ljava/lang/Object;)I
+    .registers 2
+
+    .line 34
+    check-cast p1, Landroidx/constraintlayout/core/motion/MotionPaths;
+
+    invoke-virtual {p0, p1}, Landroidx/constraintlayout/core/motion/MotionPaths;->compareTo(Landroidx/constraintlayout/core/motion/MotionPaths;)I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public configureRelativeTo(Landroidx/constraintlayout/core/motion/Motion;)V
+    .registers 4
+
+    .line 910
+    iget p0, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mProgress:F
+
+    float-to-double v0, p0
+
+    invoke-virtual {p1, v0, v1}, Landroidx/constraintlayout/core/motion/Motion;->getPos(D)[D
+
+    return-void
+.end method
+
+.method different(Landroidx/constraintlayout/core/motion/MotionPaths;[Z[Ljava/lang/String;Z)V
+    .registers 10
+
+    .line 301
+    iget p3, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->x:F
+
+    iget v0, p1, Landroidx/constraintlayout/core/motion/MotionPaths;->x:F
+
+    invoke-direct {p0, p3, v0}, Landroidx/constraintlayout/core/motion/MotionPaths;->diff(FF)Z
+
+    move-result p3
+
+    .line 302
+    iget v0, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->y:F
+
+    iget v1, p1, Landroidx/constraintlayout/core/motion/MotionPaths;->y:F
+
+    invoke-direct {p0, v0, v1}, Landroidx/constraintlayout/core/motion/MotionPaths;->diff(FF)Z
+
+    move-result v0
+
+    const/4 v1, 0x0
+
+    .line 303
+    aget-boolean v2, p2, v1
+
+    iget v3, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->position:F
+
+    iget v4, p1, Landroidx/constraintlayout/core/motion/MotionPaths;->position:F
+
+    invoke-direct {p0, v3, v4}, Landroidx/constraintlayout/core/motion/MotionPaths;->diff(FF)Z
+
+    move-result v3
+
+    or-int/2addr v2, v3
+
+    aput-boolean v2, p2, v1
+
+    const/4 v1, 0x1
+
+    .line 304
+    aget-boolean v2, p2, v1
+
+    or-int/2addr p3, v0
+
+    or-int/2addr p3, p4
+
+    or-int p4, v2, p3
+
+    aput-boolean p4, p2, v1
+
+    const/4 p4, 0x2
+
+    .line 305
+    aget-boolean v0, p2, p4
+
+    or-int/2addr p3, v0
+
+    aput-boolean p3, p2, p4
+
+    const/4 p3, 0x3
+
+    .line 306
+    aget-boolean p4, p2, p3
+
+    iget v0, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->width:F
+
+    iget v1, p1, Landroidx/constraintlayout/core/motion/MotionPaths;->width:F
+
+    invoke-direct {p0, v0, v1}, Landroidx/constraintlayout/core/motion/MotionPaths;->diff(FF)Z
+
+    move-result v0
+
+    or-int/2addr p4, v0
+
+    aput-boolean p4, p2, p3
+
+    const/4 p3, 0x4
+
+    .line 307
+    aget-boolean p4, p2, p3
+
+    iget v0, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->height:F
+
+    iget p1, p1, Landroidx/constraintlayout/core/motion/MotionPaths;->height:F
+
+    invoke-direct {p0, v0, p1}, Landroidx/constraintlayout/core/motion/MotionPaths;->diff(FF)Z
+
+    move-result p0
+
+    or-int/2addr p0, p4
+
+    aput-boolean p0, p2, p3
+
+    return-void
+.end method
+
+.method fillStandard([D[I)V
+    .registers 11
+
+    .line 839
+    iget v0, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->position:F
+
+    iget v1, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->x:F
+
+    iget v2, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->y:F
+
+    iget v3, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->width:F
+
+    iget v4, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->height:F
+
+    iget p0, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mPathRotate:F
+
+    const/4 v5, 0x6
+
+    new-array v6, v5, [F
+
+    const/4 v7, 0x0
+
+    aput v0, v6, v7
+
+    const/4 v0, 0x1
+
+    aput v1, v6, v0
+
+    const/4 v0, 0x2
+
+    aput v2, v6, v0
+
+    const/4 v0, 0x3
+
+    aput v3, v6, v0
+
+    const/4 v0, 0x4
+
+    aput v4, v6, v0
+
+    const/4 v0, 0x5
+
+    aput p0, v6, v0
+
+    move p0, v7
+
+    .line 841
+    :goto_22
+    array-length v0, p2
+
+    if-ge v7, v0, :cond_34
+
+    .line 842
+    aget v0, p2, v7
+
+    if-ge v0, v5, :cond_31
+
+    add-int/lit8 v1, p0, 0x1
+
+    .line 843
+    aget v0, v6, v0
+
+    float-to-double v2, v0
+
+    aput-wide v2, p1, p0
+
+    move p0, v1
+
+    :cond_31
+    add-int/lit8 v7, v7, 0x1
+
+    goto :goto_22
+
+    :cond_34
+    return-void
+.end method
+
+.method getBounds([I[D[FI)V
+    .registers 10
+
+    .line 459
+    iget v0, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->width:F
+
+    .line 460
+    iget p0, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->height:F
+
+    const/4 v1, 0x0
+
+    .line 462
+    :goto_5
+    array-length v2, p1
+
+    if-ge v1, v2, :cond_1a
+
+    .line 463
+    aget-wide v2, p2, v1
+
+    double-to-float v2, v2
+
+    .line 465
+    aget v3, p1, v1
+
+    const/4 v4, 0x3
+
+    if-eq v3, v4, :cond_16
+
+    const/4 v4, 0x4
+
+    if-eq v3, v4, :cond_14
+
+    goto :goto_17
+
+    :cond_14
+    move p0, v2
+
+    goto :goto_17
+
+    :cond_16
+    move v0, v2
+
+    :goto_17
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_5
+
+    .line 480
+    :cond_1a
+    aput v0, p3, p4
+
+    add-int/lit8 p4, p4, 0x1
+
+    .line 481
+    aput p0, p3, p4
+
+    return-void
+.end method
+
+.method getCenter(D[I[D[FI)V
+    .registers 21
+
+    move-object/from16 v0, p3
+
+    .line 312
+    iget v1, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->x:F
+
+    .line 313
+    iget v2, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->y:F
+
+    .line 314
+    iget v3, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->width:F
+
+    .line 315
+    iget v4, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->height:F
+
+    const/4 v5, 0x0
+
+    move v6, v5
+
+    .line 317
+    :goto_c
+    array-length v7, v0
+
+    const/4 v8, 0x2
+
+    const/4 v9, 0x1
+
+    if-ge v6, v7, :cond_2b
+
+    .line 318
+    aget-wide v10, p4, v6
+
+    double-to-float v7, v10
+
+    .line 320
+    aget v10, v0, v6
+
+    if-eq v10, v9, :cond_27
+
+    if-eq v10, v8, :cond_25
+
+    const/4 v8, 0x3
+
+    if-eq v10, v8, :cond_23
+
+    const/4 v8, 0x4
+
+    if-eq v10, v8, :cond_21
+
+    goto :goto_28
+
+    :cond_21
+    move v4, v7
+
+    goto :goto_28
+
+    :cond_23
+    move v3, v7
+
+    goto :goto_28
+
+    :cond_25
+    move v2, v7
+
+    goto :goto_28
+
+    :cond_27
+    move v1, v7
+
+    :goto_28
+    add-int/lit8 v6, v6, 0x1
+
+    goto :goto_c
+
+    .line 335
+    :cond_2b
+    iget-object p0, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mRelativeToController:Landroidx/constraintlayout/core/motion/Motion;
+
+    const/high16 v0, 0x40000000    # 2.0f
+
+    if-eqz p0, :cond_58
+
+    .line 336
+    new-array v6, v8, [F
+
+    .line 337
+    new-array v7, v8, [F
+
+    move-wide v10, p1
+
+    .line 339
+    invoke-virtual {p0, v10, v11, v6, v7}, Landroidx/constraintlayout/core/motion/Motion;->getCenter(D[F[F)V
+
+    .line 340
+    aget p0, v6, v5
+
+    .line 341
+    aget v5, v6, v9
+
+    float-to-double v6, p0
+
+    float-to-double v10, v1
+
+    float-to-double v1, v2
+
+    .line 345
+    invoke-static {v1, v2}, Ljava/lang/Math;->sin(D)D
+
+    move-result-wide v12
+
+    mul-double/2addr v12, v10
+
+    add-double/2addr v6, v12
+
+    div-float p0, v3, v0
+
+    float-to-double v12, p0
+
+    sub-double/2addr v6, v12
+
+    double-to-float p0, v6
+
+    float-to-double v5, v5
+
+    .line 346
+    invoke-static {v1, v2}, Ljava/lang/Math;->cos(D)D
+
+    move-result-wide v1
+
+    mul-double/2addr v10, v1
+
+    sub-double/2addr v5, v10
+
+    div-float v1, v4, v0
+
+    float-to-double v1, v1
+
+    sub-double/2addr v5, v1
+
+    double-to-float v2, v5
+
+    move v1, p0
+
+    :cond_58
+    div-float/2addr v3, v0
+
+    add-float/2addr v1, v3
+
+    const/4 p0, 0x0
+
+    add-float/2addr v1, p0
+
+    .line 349
+    aput v1, p5, p6
+
+    add-int/lit8 v1, p6, 0x1
+
+    div-float/2addr v4, v0
+
+    add-float/2addr v2, v4
+
+    add-float/2addr v2, p0
+
+    .line 350
+    aput v2, p5, v1
+
+    return-void
+.end method
+
+.method getCenter(D[I[D[F[D[F)V
+    .registers 28
+
+    move-object/from16 v0, p0
+
+    move-object/from16 v1, p3
+
+    .line 354
+    iget v2, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->x:F
+
+    .line 355
+    iget v3, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->y:F
+
+    .line 356
+    iget v4, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->width:F
+
+    .line 357
+    iget v5, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->height:F
+
+    const/4 v8, 0x0
+
+    const/4 v9, 0x0
+
+    const/4 v10, 0x0
+
+    const/4 v11, 0x0
+
+    const/4 v12, 0x0
+
+    .line 364
+    :goto_11
+    array-length v13, v1
+
+    const/4 v15, 0x1
+
+    if-ge v8, v13, :cond_3c
+
+    const/4 v13, 0x0
+
+    const/16 v16, 0x0
+
+    .line 365
+    aget-wide v6, p4, v8
+
+    double-to-float v6, v6
+
+    move/from16 v17, v13
+
+    .line 366
+    aget-wide v13, p6, v8
+
+    double-to-float v13, v13
+
+    .line 368
+    aget v14, v1, v8
+
+    if-eq v14, v15, :cond_37
+
+    const/4 v7, 0x2
+
+    if-eq v14, v7, :cond_34
+
+    const/4 v7, 0x3
+
+    if-eq v14, v7, :cond_31
+
+    const/4 v7, 0x4
+
+    if-eq v14, v7, :cond_2e
+
+    goto :goto_39
+
+    :cond_2e
+    move v5, v6
+
+    move v12, v13
+
+    goto :goto_39
+
+    :cond_31
+    move v4, v6
+
+    move v10, v13
+
+    goto :goto_39
+
+    :cond_34
+    move v3, v6
+
+    move v11, v13
+
+    goto :goto_39
+
+    :cond_37
+    move v2, v6
+
+    move v9, v13
+
+    :goto_39
+    add-int/lit8 v8, v8, 0x1
+
+    goto :goto_11
+
+    :cond_3c
+    const/16 v16, 0x0
+
+    const/16 v17, 0x0
+
+    const/high16 v1, 0x40000000    # 2.0f
+
+    div-float/2addr v10, v1
+
+    add-float/2addr v10, v9
+
+    div-float/2addr v12, v1
+
+    add-float/2addr v12, v11
+
+    .line 390
+    iget-object v0, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->mRelativeToController:Landroidx/constraintlayout/core/motion/Motion;
+
+    if-eqz v0, :cond_9f
+
+    const/4 v7, 0x2
+
+    .line 391
+    new-array v6, v7, [F
+
+    .line 392
+    new-array v7, v7, [F
+
+    move-wide/from16 v12, p1
+
+    .line 393
+    invoke-virtual {v0, v12, v13, v6, v7}, Landroidx/constraintlayout/core/motion/Motion;->getCenter(D[F[F)V
+
+    .line 394
+    aget v0, v6, v16
+
+    .line 395
+    aget v6, v6, v15
+
+    .line 400
+    aget v8, v7, v16
+
+    .line 401
+    aget v7, v7, v15
+
+    float-to-double v12, v0
+
+    move/from16 p3, v1
+
+    float-to-double v1, v2
+
+    move-wide/from16 p0, v1
+
+    float-to-double v0, v3
+
+    .line 403
+    invoke-static {v0, v1}, Ljava/lang/Math;->sin(D)D
+
+    move-result-wide v2
+
+    mul-double v2, v2, p0
+
+    add-double/2addr v12, v2
+
+    div-float v2, v4, p3
+
+    float-to-double v2, v2
+
+    sub-double/2addr v12, v2
+
+    double-to-float v2, v12
+
+    float-to-double v12, v6
+
+    .line 404
+    invoke-static {v0, v1}, Ljava/lang/Math;->cos(D)D
+
+    move-result-wide v18
+
+    mul-double v18, v18, p0
+
+    sub-double v12, v12, v18
+
+    div-float v3, v5, p3
+
+    move-wide/from16 v18, v0
+
+    float-to-double v0, v3
+
+    sub-double/2addr v12, v0
+
+    double-to-float v3, v12
+
+    float-to-double v0, v8
+
+    float-to-double v8, v9
+
+    .line 405
+    invoke-static/range {v18 .. v19}, Ljava/lang/Math;->sin(D)D
+
+    move-result-wide v12
+
+    mul-double/2addr v12, v8
+
+    add-double/2addr v0, v12
+
+    invoke-static/range {v18 .. v19}, Ljava/lang/Math;->cos(D)D
+
+    move-result-wide v12
+
+    float-to-double v10, v11
+
+    mul-double/2addr v12, v10
+
+    add-double/2addr v0, v12
+
+    double-to-float v0, v0
+
+    float-to-double v6, v7
+
+    .line 406
+    invoke-static/range {v18 .. v19}, Ljava/lang/Math;->cos(D)D
+
+    move-result-wide v12
+
+    mul-double/2addr v8, v12
+
+    sub-double/2addr v6, v8
+
+    invoke-static/range {v18 .. v19}, Ljava/lang/Math;->sin(D)D
+
+    move-result-wide v8
+
+    mul-double/2addr v8, v10
+
+    add-double/2addr v6, v8
+
+    double-to-float v12, v6
+
+    move v10, v0
+
+    goto :goto_a1
+
+    :cond_9f
+    move/from16 p3, v1
+
+    :goto_a1
+    div-float v4, v4, p3
+
+    add-float/2addr v2, v4
+
+    add-float v2, v2, v17
+
+    .line 409
+    aput v2, p5, v16
+
+    div-float v5, v5, p3
+
+    add-float/2addr v3, v5
+
+    add-float v3, v3, v17
+
+    .line 410
+    aput v3, p5, v15
+
+    .line 411
+    aput v10, p7, v16
+
+    .line 412
+    aput v12, p7, v15
+
+    return-void
+.end method
+
+.method getCenterVelocity(D[I[D[FI)V
+    .registers 21
+
+    move-object/from16 v0, p3
+
+    .line 416
+    iget v1, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->x:F
+
+    .line 417
+    iget v2, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->y:F
+
+    .line 418
+    iget v3, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->width:F
+
+    .line 419
+    iget v4, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->height:F
+
+    const/4 v5, 0x0
+
+    move v6, v5
+
+    .line 421
+    :goto_c
+    array-length v7, v0
+
+    const/4 v8, 0x2
+
+    const/4 v9, 0x1
+
+    if-ge v6, v7, :cond_2b
+
+    .line 422
+    aget-wide v10, p4, v6
+
+    double-to-float v7, v10
+
+    .line 424
+    aget v10, v0, v6
+
+    if-eq v10, v9, :cond_27
+
+    if-eq v10, v8, :cond_25
+
+    const/4 v8, 0x3
+
+    if-eq v10, v8, :cond_23
+
+    const/4 v8, 0x4
+
+    if-eq v10, v8, :cond_21
+
+    goto :goto_28
+
+    :cond_21
+    move v4, v7
+
+    goto :goto_28
+
+    :cond_23
+    move v3, v7
+
+    goto :goto_28
+
+    :cond_25
+    move v2, v7
+
+    goto :goto_28
+
+    :cond_27
+    move v1, v7
+
+    :goto_28
+    add-int/lit8 v6, v6, 0x1
+
+    goto :goto_c
+
+    .line 439
+    :cond_2b
+    iget-object p0, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mRelativeToController:Landroidx/constraintlayout/core/motion/Motion;
+
+    const/high16 v0, 0x40000000    # 2.0f
+
+    if-eqz p0, :cond_58
+
+    .line 440
+    new-array v6, v8, [F
+
+    .line 441
+    new-array v7, v8, [F
+
+    move-wide v10, p1
+
+    .line 442
+    invoke-virtual {p0, v10, v11, v6, v7}, Landroidx/constraintlayout/core/motion/Motion;->getCenter(D[F[F)V
+
+    .line 443
+    aget p0, v6, v5
+
+    .line 444
+    aget v5, v6, v9
+
+    float-to-double v6, p0
+
+    float-to-double v10, v1
+
+    float-to-double v1, v2
+
+    .line 448
+    invoke-static {v1, v2}, Ljava/lang/Math;->sin(D)D
+
+    move-result-wide v12
+
+    mul-double/2addr v12, v10
+
+    add-double/2addr v6, v12
+
+    div-float p0, v3, v0
+
+    float-to-double v12, p0
+
+    sub-double/2addr v6, v12
+
+    double-to-float p0, v6
+
+    float-to-double v5, v5
+
+    .line 449
+    invoke-static {v1, v2}, Ljava/lang/Math;->cos(D)D
+
+    move-result-wide v1
+
+    mul-double/2addr v10, v1
+
+    sub-double/2addr v5, v10
+
+    div-float v1, v4, v0
+
+    float-to-double v1, v1
+
+    sub-double/2addr v5, v1
+
+    double-to-float v2, v5
+
+    move v1, p0
+
+    :cond_58
+    div-float/2addr v3, v0
+
+    add-float/2addr v1, v3
+
+    const/4 p0, 0x0
+
+    add-float/2addr v1, p0
+
+    .line 452
+    aput v1, p5, p6
+
+    add-int/lit8 v1, p6, 0x1
+
+    div-float/2addr v4, v0
+
+    add-float/2addr v2, v4
+
+    add-float/2addr v2, p0
+
+    .line 453
+    aput v2, p5, v1
+
+    return-void
+.end method
+
+.method getCustomData(Ljava/lang/String;[DI)I
+    .registers 8
+
+    .line 861
+    iget-object p0, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->customAttributes:Ljava/util/HashMap;
+
+    invoke-virtual {p0, p1}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Landroidx/constraintlayout/core/motion/CustomVariable;
+
+    const/4 p1, 0x0
+
+    if-nez p0, :cond_c
+
+    return p1
+
+    .line 864
+    :cond_c
+    invoke-virtual {p0}, Landroidx/constraintlayout/core/motion/CustomVariable;->numberOfInterpolatedValues()I
+
+    move-result v0
+
+    const/4 v1, 0x1
+
+    if-ne v0, v1, :cond_1b
+
+    .line 865
+    invoke-virtual {p0}, Landroidx/constraintlayout/core/motion/CustomVariable;->getValueToInterpolate()F
+
+    move-result p0
+
+    float-to-double p0, p0
+
+    aput-wide p0, p2, p3
+
+    return v1
+
+    .line 868
+    :cond_1b
+    invoke-virtual {p0}, Landroidx/constraintlayout/core/motion/CustomVariable;->numberOfInterpolatedValues()I
+
+    move-result v0
+
+    .line 869
+    new-array v1, v0, [F
+
+    .line 870
+    invoke-virtual {p0, v1}, Landroidx/constraintlayout/core/motion/CustomVariable;->getValuesToInterpolate([F)V
+
+    :goto_24
+    if-ge p1, v0, :cond_31
+
+    add-int/lit8 p0, p3, 0x1
+
+    .line 872
+    aget v2, v1, p1
+
+    float-to-double v2, v2
+
+    aput-wide v2, p2, p3
+
+    add-int/lit8 p1, p1, 0x1
+
+    move p3, p0
+
+    goto :goto_24
+
+    :cond_31
+    return v0
+.end method
+
+.method getCustomDataCount(Ljava/lang/String;)I
+    .registers 2
+
+    .line 853
+    iget-object p0, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->customAttributes:Ljava/util/HashMap;
+
+    invoke-virtual {p0, p1}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Landroidx/constraintlayout/core/motion/CustomVariable;
+
+    if-nez p0, :cond_c
+
+    const/4 p0, 0x0
+
+    return p0
+
+    .line 857
+    :cond_c
+    invoke-virtual {p0}, Landroidx/constraintlayout/core/motion/CustomVariable;->numberOfInterpolatedValues()I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method getRect([I[D[FI)V
+    .registers 14
+
+    .line 625
+    iget v0, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->x:F
+
+    .line 626
+    iget v1, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->y:F
+
+    .line 627
+    iget v2, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->width:F
+
+    .line 628
+    iget v3, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->height:F
+
+    const/4 v4, 0x0
+
+    .line 643
+    :goto_9
+    array-length v5, p1
+
+    if-ge v4, v5, :cond_28
+
+    .line 644
+    aget-wide v5, p2, v4
+
+    double-to-float v5, v5
+
+    .line 646
+    aget v6, p1, v4
+
+    const/4 v7, 0x1
+
+    if-eq v6, v7, :cond_24
+
+    const/4 v7, 0x2
+
+    if-eq v6, v7, :cond_22
+
+    const/4 v7, 0x3
+
+    if-eq v6, v7, :cond_20
+
+    const/4 v7, 0x4
+
+    if-eq v6, v7, :cond_1e
+
+    goto :goto_25
+
+    :cond_1e
+    move v3, v5
+
+    goto :goto_25
+
+    :cond_20
+    move v2, v5
+
+    goto :goto_25
+
+    :cond_22
+    move v1, v5
+
+    goto :goto_25
+
+    :cond_24
+    move v0, v5
+
+    :goto_25
+    add-int/lit8 v4, v4, 0x1
+
+    goto :goto_9
+
+    .line 665
+    :cond_28
+    iget-object p1, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mRelativeToController:Landroidx/constraintlayout/core/motion/Motion;
+
+    if-eqz p1, :cond_53
+
+    .line 666
+    invoke-virtual {p1}, Landroidx/constraintlayout/core/motion/Motion;->getCenterX()F
+
+    move-result p1
+
+    .line 667
+    iget-object p0, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mRelativeToController:Landroidx/constraintlayout/core/motion/Motion;
+
+    invoke-virtual {p0}, Landroidx/constraintlayout/core/motion/Motion;->getCenterY()F
+
+    move-result p0
+
+    float-to-double p1, p1
+
+    float-to-double v4, v0
+
+    float-to-double v0, v1
+
+    .line 671
+    invoke-static {v0, v1}, Ljava/lang/Math;->sin(D)D
+
+    move-result-wide v6
+
+    mul-double/2addr v6, v4
+
+    add-double/2addr p1, v6
+
+    const/high16 v6, 0x40000000    # 2.0f
+
+    div-float v7, v2, v6
+
+    float-to-double v7, v7
+
+    sub-double/2addr p1, v7
+
+    double-to-float p1, p1
+
+    float-to-double v7, p0
+
+    .line 672
+    invoke-static {v0, v1}, Ljava/lang/Math;->cos(D)D
+
+    move-result-wide v0
+
+    mul-double/2addr v4, v0
+
+    sub-double/2addr v7, v4
+
+    div-float p0, v3, v6
+
+    float-to-double v0, p0
+
+    sub-double/2addr v7, v0
+
+    double-to-float v1, v7
+
+    move v0, p1
+
+    :cond_53
+    add-float/2addr v2, v0
+
+    add-float/2addr v3, v1
+
+    const/high16 p0, 0x7fc00000    # Float.NaN
+
+    .line 690
+    invoke-static {p0}, Ljava/lang/Float;->isNaN(F)Z
+
+    .line 693
+    invoke-static {p0}, Ljava/lang/Float;->isNaN(F)Z
+
+    const/4 p0, 0x0
+
+    add-float p1, v0, p0
+
+    add-float p2, v1, p0
+
+    add-float v4, v2, p0
+
+    add-float/2addr v1, p0
+
+    add-float/2addr v2, p0
+
+    add-float v5, v3, p0
+
+    add-float/2addr v0, p0
+
+    add-float/2addr v3, p0
+
+    add-int/lit8 p0, p4, 0x1
+
+    .line 741
+    aput p1, p3, p4
+
+    add-int/lit8 p1, p4, 0x2
+
+    .line 742
+    aput p2, p3, p0
+
+    add-int/lit8 p0, p4, 0x3
+
+    .line 743
+    aput v4, p3, p1
+
+    add-int/lit8 p1, p4, 0x4
+
+    .line 744
+    aput v1, p3, p0
+
+    add-int/lit8 p0, p4, 0x5
+
+    .line 745
+    aput v2, p3, p1
+
+    add-int/lit8 p1, p4, 0x6
+
+    .line 746
+    aput v5, p3, p0
+
+    add-int/lit8 p4, p4, 0x7
+
+    .line 747
+    aput v0, p3, p1
+
+    .line 748
+    aput v3, p3, p4
+
+    return-void
+.end method
+
+.method hasCustomData(Ljava/lang/String;)Z
+    .registers 2
+
+    .line 849
+    iget-object p0, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->customAttributes:Ljava/util/HashMap;
+
+    invoke-virtual {p0, p1}, Ljava/util/HashMap;->containsKey(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method initCartesian(Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;Landroidx/constraintlayout/core/motion/MotionPaths;Landroidx/constraintlayout/core/motion/MotionPaths;)V
+    .registers 23
+
+    move-object/from16 v0, p0
+
+    move-object/from16 v1, p1
+
+    move-object/from16 v2, p2
+
+    move-object/from16 v3, p3
+
+    .line 81
+    iget v4, v1, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mFramePosition:I
+
+    int-to-float v4, v4
+
+    const/high16 v5, 0x42c80000    # 100.0f
+
+    div-float/2addr v4, v5
+
+    .line 83
+    iput v4, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->time:F
+
+    .line 85
+    iget v5, v1, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mDrawPath:I
+
+    iput v5, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->mDrawPath:I
+
+    .line 86
+    iget v5, v1, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPercentWidth:F
+
+    invoke-static {v5}, Ljava/lang/Float;->isNaN(F)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_1e
+
+    move v5, v4
+
+    goto :goto_20
+
+    :cond_1e
+    iget v5, v1, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPercentWidth:F
+
+    .line 87
+    :goto_20
+    iget v6, v1, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPercentHeight:F
+
+    invoke-static {v6}, Ljava/lang/Float;->isNaN(F)Z
+
+    move-result v6
+
+    if-eqz v6, :cond_2a
+
+    move v6, v4
+
+    goto :goto_2c
+
+    :cond_2a
+    iget v6, v1, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPercentHeight:F
+
+    .line 88
+    :goto_2c
+    iget v7, v3, Landroidx/constraintlayout/core/motion/MotionPaths;->width:F
+
+    iget v8, v2, Landroidx/constraintlayout/core/motion/MotionPaths;->width:F
+
+    sub-float v9, v7, v8
+
+    .line 89
+    iget v10, v3, Landroidx/constraintlayout/core/motion/MotionPaths;->height:F
+
+    iget v11, v2, Landroidx/constraintlayout/core/motion/MotionPaths;->height:F
+
+    sub-float v12, v10, v11
+
+    .line 91
+    iget v13, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->time:F
+
+    iput v13, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->position:F
+
+    .line 95
+    iget v13, v2, Landroidx/constraintlayout/core/motion/MotionPaths;->x:F
+
+    const/high16 v14, 0x40000000    # 2.0f
+
+    div-float v15, v8, v14
+
+    add-float/2addr v15, v13
+
+    move/from16 v16, v14
+
+    .line 96
+    iget v14, v2, Landroidx/constraintlayout/core/motion/MotionPaths;->y:F
+
+    div-float v17, v11, v16
+
+    add-float v17, v14, v17
+
+    move/from16 v18, v4
+
+    .line 97
+    iget v4, v3, Landroidx/constraintlayout/core/motion/MotionPaths;->x:F
+
+    div-float v7, v7, v16
+
+    add-float/2addr v4, v7
+
+    .line 98
+    iget v3, v3, Landroidx/constraintlayout/core/motion/MotionPaths;->y:F
+
+    div-float v10, v10, v16
+
+    add-float/2addr v3, v10
+
+    sub-float/2addr v4, v15
+
+    sub-float v3, v3, v17
+
+    mul-float v7, v4, v18
+
+    add-float/2addr v13, v7
+
+    mul-float/2addr v9, v5
+
+    div-float v5, v9, v16
+
+    sub-float/2addr v13, v5
+
+    float-to-int v7, v13
+
+    int-to-float v7, v7
+
+    .line 101
+    iput v7, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->x:F
+
+    mul-float v7, v3, v18
+
+    add-float/2addr v14, v7
+
+    mul-float/2addr v12, v6
+
+    div-float v6, v12, v16
+
+    sub-float/2addr v14, v6
+
+    float-to-int v7, v14
+
+    int-to-float v7, v7
+
+    .line 102
+    iput v7, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->y:F
+
+    add-float/2addr v8, v9
+
+    float-to-int v7, v8
+
+    int-to-float v7, v7
+
+    .line 103
+    iput v7, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->width:F
+
+    add-float/2addr v11, v12
+
+    float-to-int v7, v11
+
+    int-to-float v7, v7
+
+    .line 104
+    iput v7, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->height:F
+
+    .line 106
+    iget v7, v1, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPercentX:F
+
+    invoke-static {v7}, Ljava/lang/Float;->isNaN(F)Z
+
+    move-result v7
+
+    if-eqz v7, :cond_85
+
+    move/from16 v7, v18
+
+    goto :goto_87
+
+    :cond_85
+    iget v7, v1, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPercentX:F
+
+    .line 107
+    :goto_87
+    iget v8, v1, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mAltPercentY:F
+
+    invoke-static {v8}, Ljava/lang/Float;->isNaN(F)Z
+
+    move-result v8
+
+    const/4 v9, 0x0
+
+    if-eqz v8, :cond_92
+
+    move v8, v9
+
+    goto :goto_94
+
+    :cond_92
+    iget v8, v1, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mAltPercentY:F
+
+    .line 108
+    :goto_94
+    iget v10, v1, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPercentY:F
+
+    invoke-static {v10}, Ljava/lang/Float;->isNaN(F)Z
+
+    move-result v10
+
+    if-eqz v10, :cond_9d
+
+    goto :goto_a1
+
+    :cond_9d
+    iget v10, v1, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPercentY:F
+
+    move/from16 v18, v10
+
+    .line 109
+    :goto_a1
+    iget v10, v1, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mAltPercentX:F
+
+    invoke-static {v10}, Ljava/lang/Float;->isNaN(F)Z
+
+    move-result v10
+
+    if-eqz v10, :cond_aa
+
+    goto :goto_ac
+
+    :cond_aa
+    iget v9, v1, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mAltPercentX:F
+
+    :goto_ac
+    const/4 v10, 0x0
+
+    .line 110
+    iput v10, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->mMode:I
+
+    .line 111
+    iget v10, v2, Landroidx/constraintlayout/core/motion/MotionPaths;->x:F
+
+    mul-float/2addr v7, v4
+
+    add-float/2addr v10, v7
+
+    mul-float/2addr v9, v3
+
+    add-float/2addr v10, v9
+
+    sub-float/2addr v10, v5
+
+    float-to-int v5, v10
+
+    int-to-float v5, v5
+
+    iput v5, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->x:F
+
+    .line 112
+    iget v2, v2, Landroidx/constraintlayout/core/motion/MotionPaths;->y:F
+
+    mul-float/2addr v4, v8
+
+    add-float/2addr v2, v4
+
+    mul-float v3, v3, v18
+
+    add-float/2addr v2, v3
+
+    sub-float/2addr v2, v6
+
+    float-to-int v2, v2
+
+    int-to-float v2, v2
+
+    iput v2, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->y:F
+
+    .line 114
+    iget-object v2, v1, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mTransitionEasing:Ljava/lang/String;
+
+    invoke-static {v2}, Landroidx/constraintlayout/core/motion/utils/Easing;->getInterpolator(Ljava/lang/String;)Landroidx/constraintlayout/core/motion/utils/Easing;
+
+    move-result-object v2
+
+    iput-object v2, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->mKeyFrameEasing:Landroidx/constraintlayout/core/motion/utils/Easing;
+
+    .line 115
+    iget v1, v1, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPathMotionArc:I
+
+    iput v1, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->mPathMotionArc:I
+
+    return-void
+.end method
+
+.method initPath(Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;Landroidx/constraintlayout/core/motion/MotionPaths;Landroidx/constraintlayout/core/motion/MotionPaths;)V
+    .registers 22
+
+    move-object/from16 v0, p0
+
+    move-object/from16 v1, p1
+
+    move-object/from16 v2, p2
+
+    move-object/from16 v3, p3
+
+    .line 238
+    iget v4, v1, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mFramePosition:I
+
+    int-to-float v4, v4
+
+    const/high16 v5, 0x42c80000    # 100.0f
+
+    div-float/2addr v4, v5
+
+    .line 240
+    iput v4, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->time:F
+
+    .line 242
+    iget v5, v1, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mDrawPath:I
+
+    iput v5, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->mDrawPath:I
+
+    .line 243
+    iget v5, v1, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPercentWidth:F
+
+    invoke-static {v5}, Ljava/lang/Float;->isNaN(F)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_1e
+
+    move v5, v4
+
+    goto :goto_20
+
+    :cond_1e
+    iget v5, v1, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPercentWidth:F
+
+    .line 244
+    :goto_20
+    iget v6, v1, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPercentHeight:F
+
+    invoke-static {v6}, Ljava/lang/Float;->isNaN(F)Z
+
+    move-result v6
+
+    if-eqz v6, :cond_2a
+
+    move v6, v4
+
+    goto :goto_2c
+
+    :cond_2a
+    iget v6, v1, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPercentHeight:F
+
+    .line 246
+    :goto_2c
+    iget v7, v3, Landroidx/constraintlayout/core/motion/MotionPaths;->width:F
+
+    iget v8, v2, Landroidx/constraintlayout/core/motion/MotionPaths;->width:F
+
+    sub-float/2addr v7, v8
+
+    .line 247
+    iget v8, v3, Landroidx/constraintlayout/core/motion/MotionPaths;->height:F
+
+    iget v9, v2, Landroidx/constraintlayout/core/motion/MotionPaths;->height:F
+
+    sub-float/2addr v8, v9
+
+    .line 249
+    iget v9, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->time:F
+
+    iput v9, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->position:F
+
+    .line 251
+    iget v9, v1, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPercentX:F
+
+    invoke-static {v9}, Ljava/lang/Float;->isNaN(F)Z
+
+    move-result v9
+
+    if-eqz v9, :cond_43
+
+    goto :goto_45
+
+    :cond_43
+    iget v4, v1, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPercentX:F
+
+    .line 253
+    :goto_45
+    iget v9, v2, Landroidx/constraintlayout/core/motion/MotionPaths;->x:F
+
+    iget v10, v2, Landroidx/constraintlayout/core/motion/MotionPaths;->width:F
+
+    const/high16 v11, 0x40000000    # 2.0f
+
+    div-float v12, v10, v11
+
+    add-float/2addr v12, v9
+
+    .line 254
+    iget v13, v2, Landroidx/constraintlayout/core/motion/MotionPaths;->y:F
+
+    iget v14, v2, Landroidx/constraintlayout/core/motion/MotionPaths;->height:F
+
+    div-float v15, v14, v11
+
+    add-float/2addr v15, v13
+
+    move/from16 v16, v11
+
+    .line 255
+    iget v11, v3, Landroidx/constraintlayout/core/motion/MotionPaths;->x:F
+
+    move/from16 v17, v4
+
+    iget v4, v3, Landroidx/constraintlayout/core/motion/MotionPaths;->width:F
+
+    div-float v4, v4, v16
+
+    add-float/2addr v11, v4
+
+    .line 256
+    iget v4, v3, Landroidx/constraintlayout/core/motion/MotionPaths;->y:F
+
+    iget v3, v3, Landroidx/constraintlayout/core/motion/MotionPaths;->height:F
+
+    div-float v3, v3, v16
+
+    add-float/2addr v4, v3
+
+    sub-float/2addr v11, v12
+
+    sub-float/2addr v4, v15
+
+    mul-float v3, v11, v17
+
+    add-float/2addr v9, v3
+
+    mul-float/2addr v7, v5
+
+    div-float v5, v7, v16
+
+    sub-float/2addr v9, v5
+
+    float-to-int v9, v9
+
+    int-to-float v9, v9
+
+    .line 259
+    iput v9, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->x:F
+
+    mul-float v9, v4, v17
+
+    add-float/2addr v13, v9
+
+    mul-float/2addr v8, v6
+
+    div-float v6, v8, v16
+
+    sub-float/2addr v13, v6
+
+    float-to-int v12, v13
+
+    int-to-float v12, v12
+
+    .line 260
+    iput v12, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->y:F
+
+    add-float/2addr v10, v7
+
+    float-to-int v7, v10
+
+    int-to-float v7, v7
+
+    .line 261
+    iput v7, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->width:F
+
+    add-float/2addr v14, v8
+
+    float-to-int v7, v14
+
+    int-to-float v7, v7
+
+    .line 262
+    iput v7, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->height:F
+
+    .line 263
+    iget v7, v1, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPercentY:F
+
+    invoke-static {v7}, Ljava/lang/Float;->isNaN(F)Z
+
+    move-result v7
+
+    if-eqz v7, :cond_93
+
+    const/4 v7, 0x0
+
+    goto :goto_95
+
+    :cond_93
+    iget v7, v1, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPercentY:F
+
+    :goto_95
+    neg-float v4, v4
+
+    mul-float/2addr v4, v7
+
+    mul-float/2addr v11, v7
+
+    const/4 v7, 0x1
+
+    .line 269
+    iput v7, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->mMode:I
+
+    .line 270
+    iget v7, v2, Landroidx/constraintlayout/core/motion/MotionPaths;->x:F
+
+    add-float/2addr v7, v3
+
+    sub-float/2addr v7, v5
+
+    float-to-int v3, v7
+
+    int-to-float v3, v3
+
+    iput v3, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->x:F
+
+    .line 271
+    iget v2, v2, Landroidx/constraintlayout/core/motion/MotionPaths;->y:F
+
+    add-float/2addr v2, v9
+
+    sub-float/2addr v2, v6
+
+    float-to-int v2, v2
+
+    int-to-float v2, v2
+
+    add-float/2addr v3, v4
+
+    .line 272
+    iput v3, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->x:F
+
+    add-float/2addr v2, v11
+
+    .line 273
+    iput v2, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->y:F
+
+    .line 275
+    iget v2, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->mAnimateRelativeTo:I
+
+    iput v2, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->mAnimateRelativeTo:I
+
+    .line 276
+    iget-object v2, v1, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mTransitionEasing:Ljava/lang/String;
+
+    invoke-static {v2}, Landroidx/constraintlayout/core/motion/utils/Easing;->getInterpolator(Ljava/lang/String;)Landroidx/constraintlayout/core/motion/utils/Easing;
+
+    move-result-object v2
+
+    iput-object v2, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->mKeyFrameEasing:Landroidx/constraintlayout/core/motion/utils/Easing;
+
+    .line 277
+    iget v1, v1, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPathMotionArc:I
+
+    iput v1, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->mPathMotionArc:I
+
+    return-void
+.end method
+
+.method initPolar(IILandroidx/constraintlayout/core/motion/key/MotionKeyPosition;Landroidx/constraintlayout/core/motion/MotionPaths;Landroidx/constraintlayout/core/motion/MotionPaths;)V
+    .registers 12
+
+    .line 145
+    iget p1, p3, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mFramePosition:I
+
+    int-to-float p1, p1
+
+    const/high16 p2, 0x42c80000    # 100.0f
+
+    div-float/2addr p1, p2
+
+    .line 146
+    iput p1, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->time:F
+
+    .line 147
+    iget p2, p3, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mDrawPath:I
+
+    iput p2, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mDrawPath:I
+
+    .line 148
+    iget p2, p3, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPositionType:I
+
+    iput p2, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mMode:I
+
+    .line 149
+    iget p2, p3, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPercentWidth:F
+
+    invoke-static {p2}, Ljava/lang/Float;->isNaN(F)Z
+
+    move-result p2
+
+    if-eqz p2, :cond_1a
+
+    move p2, p1
+
+    goto :goto_1c
+
+    :cond_1a
+    iget p2, p3, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPercentWidth:F
+
+    .line 150
+    :goto_1c
+    iget v0, p3, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPercentHeight:F
+
+    invoke-static {v0}, Ljava/lang/Float;->isNaN(F)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_26
+
+    move v0, p1
+
+    goto :goto_28
+
+    :cond_26
+    iget v0, p3, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPercentHeight:F
+
+    .line 151
+    :goto_28
+    iget v1, p5, Landroidx/constraintlayout/core/motion/MotionPaths;->width:F
+
+    iget v2, p4, Landroidx/constraintlayout/core/motion/MotionPaths;->width:F
+
+    sub-float/2addr v1, v2
+
+    .line 152
+    iget v3, p5, Landroidx/constraintlayout/core/motion/MotionPaths;->height:F
+
+    iget v4, p4, Landroidx/constraintlayout/core/motion/MotionPaths;->height:F
+
+    sub-float/2addr v3, v4
+
+    .line 153
+    iget v5, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->time:F
+
+    iput v5, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->position:F
+
+    mul-float/2addr v1, p2
+
+    add-float/2addr v2, v1
+
+    float-to-int v1, v2
+
+    int-to-float v1, v1
+
+    .line 154
+    iput v1, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->width:F
+
+    mul-float/2addr v3, v0
+
+    add-float/2addr v4, v3
+
+    float-to-int v1, v4
+
+    int-to-float v1, v1
+
+    .line 155
+    iput v1, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->height:F
+
+    .line 158
+    iget v1, p3, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPositionType:I
+
+    const/4 v2, 0x1
+
+    if-eq v1, v2, :cond_a2
+
+    const/4 v2, 0x2
+
+    if-eq v1, v2, :cond_74
+
+    .line 170
+    iget p2, p3, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPercentX:F
+
+    invoke-static {p2}, Ljava/lang/Float;->isNaN(F)Z
+
+    move-result p2
+
+    if-eqz p2, :cond_54
+
+    move p2, p1
+
+    goto :goto_56
+
+    :cond_54
+    iget p2, p3, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPercentX:F
+
+    :goto_56
+    iget v0, p5, Landroidx/constraintlayout/core/motion/MotionPaths;->x:F
+
+    iget v1, p4, Landroidx/constraintlayout/core/motion/MotionPaths;->x:F
+
+    sub-float/2addr v0, v1
+
+    mul-float/2addr p2, v0
+
+    add-float/2addr p2, v1
+
+    iput p2, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->x:F
+
+    .line 171
+    iget p2, p3, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPercentY:F
+
+    invoke-static {p2}, Ljava/lang/Float;->isNaN(F)Z
+
+    move-result p2
+
+    if-eqz p2, :cond_68
+
+    goto :goto_6a
+
+    :cond_68
+    iget p1, p3, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPercentY:F
+
+    :goto_6a
+    iget p2, p5, Landroidx/constraintlayout/core/motion/MotionPaths;->y:F
+
+    iget p5, p4, Landroidx/constraintlayout/core/motion/MotionPaths;->y:F
+
+    sub-float/2addr p2, p5
+
+    mul-float/2addr p1, p2
+
+    add-float/2addr p1, p5
+
+    iput p1, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->y:F
+
+    goto :goto_cb
+
+    .line 160
+    :cond_74
+    iget v1, p3, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPercentX:F
+
+    invoke-static {v1}, Ljava/lang/Float;->isNaN(F)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_84
+
+    iget p2, p5, Landroidx/constraintlayout/core/motion/MotionPaths;->x:F
+
+    iget v0, p4, Landroidx/constraintlayout/core/motion/MotionPaths;->x:F
+
+    sub-float/2addr p2, v0
+
+    mul-float/2addr p2, p1
+
+    add-float/2addr p2, v0
+
+    goto :goto_8b
+
+    :cond_84
+    iget v1, p3, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPercentX:F
+
+    invoke-static {v0, p2}, Ljava/lang/Math;->min(FF)F
+
+    move-result p2
+
+    mul-float/2addr p2, v1
+
+    :goto_8b
+    iput p2, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->x:F
+
+    .line 161
+    iget p2, p3, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPercentY:F
+
+    invoke-static {p2}, Ljava/lang/Float;->isNaN(F)Z
+
+    move-result p2
+
+    if-eqz p2, :cond_9d
+
+    iget p2, p5, Landroidx/constraintlayout/core/motion/MotionPaths;->y:F
+
+    iget p5, p4, Landroidx/constraintlayout/core/motion/MotionPaths;->y:F
+
+    sub-float/2addr p2, p5
+
+    mul-float/2addr p1, p2
+
+    add-float/2addr p1, p5
+
+    goto :goto_9f
+
+    :cond_9d
+    iget p1, p3, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPercentY:F
+
+    :goto_9f
+    iput p1, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->y:F
+
+    goto :goto_cb
+
+    .line 165
+    :cond_a2
+    iget p2, p3, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPercentX:F
+
+    invoke-static {p2}, Ljava/lang/Float;->isNaN(F)Z
+
+    move-result p2
+
+    if-eqz p2, :cond_ac
+
+    move p2, p1
+
+    goto :goto_ae
+
+    :cond_ac
+    iget p2, p3, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPercentX:F
+
+    :goto_ae
+    iget v0, p5, Landroidx/constraintlayout/core/motion/MotionPaths;->x:F
+
+    iget v1, p4, Landroidx/constraintlayout/core/motion/MotionPaths;->x:F
+
+    sub-float/2addr v0, v1
+
+    mul-float/2addr p2, v0
+
+    add-float/2addr p2, v1
+
+    iput p2, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->x:F
+
+    .line 166
+    iget p2, p3, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPercentY:F
+
+    invoke-static {p2}, Ljava/lang/Float;->isNaN(F)Z
+
+    move-result p2
+
+    if-eqz p2, :cond_c0
+
+    goto :goto_c2
+
+    :cond_c0
+    iget p1, p3, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPercentY:F
+
+    :goto_c2
+    iget p2, p5, Landroidx/constraintlayout/core/motion/MotionPaths;->y:F
+
+    iget p5, p4, Landroidx/constraintlayout/core/motion/MotionPaths;->y:F
+
+    sub-float/2addr p2, p5
+
+    mul-float/2addr p1, p2
+
+    add-float/2addr p1, p5
+
+    iput p1, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->y:F
+
+    .line 175
+    :goto_cb
+    iget p1, p4, Landroidx/constraintlayout/core/motion/MotionPaths;->mAnimateRelativeTo:I
+
+    iput p1, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mAnimateRelativeTo:I
+
+    .line 176
+    iget-object p1, p3, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mTransitionEasing:Ljava/lang/String;
+
+    invoke-static {p1}, Landroidx/constraintlayout/core/motion/utils/Easing;->getInterpolator(Ljava/lang/String;)Landroidx/constraintlayout/core/motion/utils/Easing;
+
+    move-result-object p1
+
+    iput-object p1, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mKeyFrameEasing:Landroidx/constraintlayout/core/motion/utils/Easing;
+
+    .line 177
+    iget p1, p3, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPathMotionArc:I
+
+    iput p1, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mPathMotionArc:I
+
+    return-void
+.end method
+
+.method initScreen(IILandroidx/constraintlayout/core/motion/key/MotionKeyPosition;Landroidx/constraintlayout/core/motion/MotionPaths;Landroidx/constraintlayout/core/motion/MotionPaths;)V
+    .registers 24
+
+    move-object/from16 v0, p0
+
+    move-object/from16 v1, p3
+
+    move-object/from16 v2, p4
+
+    move-object/from16 v3, p5
+
+    .line 195
+    iget v4, v1, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mFramePosition:I
+
+    int-to-float v4, v4
+
+    const/high16 v5, 0x42c80000    # 100.0f
+
+    div-float/2addr v4, v5
+
+    .line 197
+    iput v4, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->time:F
+
+    .line 199
+    iget v5, v1, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mDrawPath:I
+
+    iput v5, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->mDrawPath:I
+
+    .line 200
+    iget v5, v1, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPercentWidth:F
+
+    invoke-static {v5}, Ljava/lang/Float;->isNaN(F)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_1e
+
+    move v5, v4
+
+    goto :goto_20
+
+    :cond_1e
+    iget v5, v1, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPercentWidth:F
+
+    .line 201
+    :goto_20
+    iget v6, v1, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPercentHeight:F
+
+    invoke-static {v6}, Ljava/lang/Float;->isNaN(F)Z
+
+    move-result v6
+
+    if-eqz v6, :cond_2a
+
+    move v6, v4
+
+    goto :goto_2c
+
+    :cond_2a
+    iget v6, v1, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPercentHeight:F
+
+    .line 203
+    :goto_2c
+    iget v7, v3, Landroidx/constraintlayout/core/motion/MotionPaths;->width:F
+
+    iget v8, v2, Landroidx/constraintlayout/core/motion/MotionPaths;->width:F
+
+    sub-float v9, v7, v8
+
+    .line 204
+    iget v10, v3, Landroidx/constraintlayout/core/motion/MotionPaths;->height:F
+
+    iget v11, v2, Landroidx/constraintlayout/core/motion/MotionPaths;->height:F
+
+    sub-float v12, v10, v11
+
+    .line 206
+    iget v13, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->time:F
+
+    iput v13, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->position:F
+
+    .line 210
+    iget v13, v2, Landroidx/constraintlayout/core/motion/MotionPaths;->x:F
+
+    const/high16 v14, 0x40000000    # 2.0f
+
+    div-float v15, v8, v14
+
+    add-float/2addr v15, v13
+
+    .line 211
+    iget v2, v2, Landroidx/constraintlayout/core/motion/MotionPaths;->y:F
+
+    div-float v16, v11, v14
+
+    add-float v16, v2, v16
+
+    move/from16 v17, v14
+
+    .line 212
+    iget v14, v3, Landroidx/constraintlayout/core/motion/MotionPaths;->x:F
+
+    div-float v7, v7, v17
+
+    add-float/2addr v14, v7
+
+    .line 213
+    iget v3, v3, Landroidx/constraintlayout/core/motion/MotionPaths;->y:F
+
+    div-float v10, v10, v17
+
+    add-float/2addr v3, v10
+
+    sub-float/2addr v14, v15
+
+    sub-float v3, v3, v16
+
+    mul-float/2addr v14, v4
+
+    add-float/2addr v13, v14
+
+    mul-float/2addr v9, v5
+
+    div-float v5, v9, v17
+
+    sub-float/2addr v13, v5
+
+    float-to-int v5, v13
+
+    int-to-float v5, v5
+
+    .line 216
+    iput v5, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->x:F
+
+    mul-float/2addr v3, v4
+
+    add-float/2addr v2, v3
+
+    mul-float/2addr v12, v6
+
+    div-float v3, v12, v17
+
+    sub-float/2addr v2, v3
+
+    float-to-int v2, v2
+
+    int-to-float v2, v2
+
+    .line 217
+    iput v2, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->y:F
+
+    add-float/2addr v8, v9
+
+    float-to-int v2, v8
+
+    int-to-float v2, v2
+
+    .line 218
+    iput v2, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->width:F
+
+    add-float/2addr v11, v12
+
+    float-to-int v2, v11
+
+    int-to-float v2, v2
+
+    .line 219
+    iput v2, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->height:F
+
+    const/4 v2, 0x2
+
+    .line 221
+    iput v2, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->mMode:I
+
+    .line 222
+    iget v2, v1, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPercentX:F
+
+    invoke-static {v2}, Ljava/lang/Float;->isNaN(F)Z
+
+    move-result v2
+
+    if-nez v2, :cond_90
+
+    move/from16 v2, p1
+
+    int-to-float v2, v2
+
+    .line 223
+    iget v3, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->width:F
+
+    sub-float/2addr v2, v3
+
+    float-to-int v2, v2
+
+    .line 224
+    iget v3, v1, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPercentX:F
+
+    int-to-float v2, v2
+
+    mul-float/2addr v3, v2
+
+    float-to-int v2, v3
+
+    int-to-float v2, v2
+
+    iput v2, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->x:F
+
+    .line 226
+    :cond_90
+    iget v2, v1, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPercentY:F
+
+    invoke-static {v2}, Ljava/lang/Float;->isNaN(F)Z
+
+    move-result v2
+
+    if-nez v2, :cond_a7
+
+    move/from16 v2, p2
+
+    int-to-float v2, v2
+
+    .line 227
+    iget v3, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->height:F
+
+    sub-float/2addr v2, v3
+
+    float-to-int v2, v2
+
+    .line 228
+    iget v3, v1, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPercentY:F
+
+    int-to-float v2, v2
+
+    mul-float/2addr v3, v2
+
+    float-to-int v2, v3
+
+    int-to-float v2, v2
+
+    iput v2, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->y:F
+
+    .line 231
+    :cond_a7
+    iget v2, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->mAnimateRelativeTo:I
+
+    iput v2, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->mAnimateRelativeTo:I
+
+    .line 232
+    iget-object v2, v1, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mTransitionEasing:Ljava/lang/String;
+
+    invoke-static {v2}, Landroidx/constraintlayout/core/motion/utils/Easing;->getInterpolator(Ljava/lang/String;)Landroidx/constraintlayout/core/motion/utils/Easing;
+
+    move-result-object v2
+
+    iput-object v2, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->mKeyFrameEasing:Landroidx/constraintlayout/core/motion/utils/Easing;
+
+    .line 233
+    iget v1, v1, Landroidx/constraintlayout/core/motion/key/MotionKeyPosition;->mPathMotionArc:I
+
+    iput v1, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->mPathMotionArc:I
+
+    return-void
+.end method
+
+.method setBounds(FFFF)V
+    .registers 5
+
+    .line 879
+    iput p1, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->x:F
+
+    .line 880
+    iput p2, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->y:F
+
+    .line 881
+    iput p3, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->width:F
+
+    .line 882
+    iput p4, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->height:F
+
+    return-void
+.end method
+
+.method setDpDt(FF[F[I[D[D)V
+    .registers 18
+
+    const/4 v0, 0x0
+
+    const/4 v1, 0x0
+
+    move v3, v0
+
+    move v4, v3
+
+    move v5, v4
+
+    move v6, v5
+
+    move v2, v1
+
+    .line 776
+    :goto_7
+    array-length v7, p4
+
+    const/4 v8, 0x1
+
+    if-ge v2, v7, :cond_28
+
+    .line 777
+    aget-wide v9, p5, v2
+
+    double-to-float v7, v9
+
+    .line 778
+    aget-wide v9, p6, v2
+
+    .line 782
+    aget v9, p4, v2
+
+    if-eq v9, v8, :cond_24
+
+    const/4 v8, 0x2
+
+    if-eq v9, v8, :cond_22
+
+    const/4 v8, 0x3
+
+    if-eq v9, v8, :cond_20
+
+    const/4 v8, 0x4
+
+    if-eq v9, v8, :cond_1e
+
+    goto :goto_25
+
+    :cond_1e
+    move v6, v7
+
+    goto :goto_25
+
+    :cond_20
+    move v4, v7
+
+    goto :goto_25
+
+    :cond_22
+    move v5, v7
+
+    goto :goto_25
+
+    :cond_24
+    move v3, v7
+
+    :goto_25
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_7
+
+    :cond_28
+    mul-float p0, v0, v4
+
+    const/high16 v2, 0x40000000    # 2.0f
+
+    div-float/2addr p0, v2
+
+    sub-float/2addr v3, p0
+
+    mul-float p0, v0, v6
+
+    div-float/2addr p0, v2
+
+    sub-float/2addr v5, p0
+
+    const/high16 p0, 0x3f800000    # 1.0f
+
+    mul-float/2addr v4, p0
+
+    mul-float/2addr v6, p0
+
+    add-float/2addr v4, v3
+
+    add-float/2addr v6, v5
+
+    sub-float v2, p0, p1
+
+    mul-float/2addr v3, v2
+
+    mul-float/2addr v4, p1
+
+    add-float/2addr v3, v4
+
+    add-float/2addr v3, v0
+
+    .line 834
+    aput v3, p3, v1
+
+    sub-float/2addr p0, p2
+
+    mul-float/2addr v5, p0
+
+    mul-float/2addr v6, p2
+
+    add-float/2addr v5, v6
+
+    add-float/2addr v5, v0
+
+    .line 835
+    aput v5, p3, v8
+
+    return-void
+.end method
+
+.method setView(FLandroidx/constraintlayout/core/motion/MotionWidget;[I[D[D[D)V
+    .registers 29
+
+    move-object/from16 v0, p0
+
+    move-object/from16 v1, p2
+
+    move-object/from16 v2, p3
+
+    move-object/from16 v3, p5
+
+    .line 489
+    iget v4, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->x:F
+
+    .line 490
+    iget v5, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->y:F
+
+    .line 491
+    iget v6, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->width:F
+
+    .line 492
+    iget v7, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->height:F
+
+    .line 501
+    array-length v8, v2
+
+    const/4 v9, 0x1
+
+    if-eqz v8, :cond_2a
+
+    iget-object v8, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->mTempValue:[D
+
+    array-length v8, v8
+
+    array-length v10, v2
+
+    sub-int/2addr v10, v9
+
+    aget v10, v2, v10
+
+    if-gt v8, v10, :cond_2a
+
+    .line 502
+    array-length v8, v2
+
+    sub-int/2addr v8, v9
+
+    aget v8, v2, v8
+
+    add-int/2addr v8, v9
+
+    .line 503
+    new-array v10, v8, [D
+
+    iput-object v10, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->mTempValue:[D
+
+    .line 504
+    new-array v8, v8, [D
+
+    iput-object v8, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->mTempDelta:[D
+
+    .line 506
+    :cond_2a
+    iget-object v8, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->mTempValue:[D
+
+    const-wide/high16 v10, 0x7ff8000000000000L    # Double.NaN
+
+    invoke-static {v8, v10, v11}, Ljava/util/Arrays;->fill([DD)V
+
+    const/4 v10, 0x0
+
+    .line 507
+    :goto_32
+    array-length v11, v2
+
+    if-ge v10, v11, :cond_46
+
+    .line 508
+    iget-object v11, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->mTempValue:[D
+
+    aget v12, v2, v10
+
+    aget-wide v13, p4, v10
+
+    aput-wide v13, v11, v12
+
+    .line 509
+    iget-object v11, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->mTempDelta:[D
+
+    aget-wide v13, v3, v10
+
+    aput-wide v13, v11, v12
+
+    add-int/lit8 v10, v10, 0x1
+
+    goto :goto_32
+
+    :cond_46
+    const/4 v2, 0x0
+
+    const/high16 v10, 0x7fc00000    # Float.NaN
+
+    move v11, v6
+
+    move v12, v7
+
+    move v13, v10
+
+    const/4 v14, 0x0
+
+    move v6, v2
+
+    move v7, v4
+
+    move v10, v5
+
+    move v4, v6
+
+    move v5, v4
+
+    .line 512
+    :goto_52
+    iget-object v15, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->mTempValue:[D
+
+    const/16 v16, 0x0
+
+    array-length v8, v15
+
+    const-wide/16 v17, 0x0
+
+    if-ge v14, v8, :cond_be
+
+    .line 513
+    aget-wide v20, v15, v14
+
+    invoke-static/range {v20 .. v21}, Ljava/lang/Double;->isNaN(D)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_70
+
+    if-eqz p6, :cond_6b
+
+    aget-wide v20, p6, v14
+
+    cmpl-double v8, v20, v17
+
+    if-nez v8, :cond_70
+
+    :cond_6b
+    move/from16 p4, v5
+
+    move v15, v6
+
+    move v8, v10
+
+    goto :goto_a0
+
+    :cond_70
+    if-eqz p6, :cond_74
+
+    .line 516
+    aget-wide v17, p6, v14
+
+    .line 517
+    :cond_74
+    iget-object v8, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->mTempValue:[D
+
+    aget-wide v20, v8, v14
+
+    invoke-static/range {v20 .. v21}, Ljava/lang/Double;->isNaN(D)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_7f
+
+    goto :goto_85
+
+    :cond_7f
+    iget-object v8, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->mTempValue:[D
+
+    aget-wide v20, v8, v14
+
+    add-double v17, v20, v17
+
+    :goto_85
+    move v8, v10
+
+    move-wide/from16 v9, v17
+
+    double-to-float v9, v9
+
+    .line 518
+    iget-object v10, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->mTempDelta:[D
+
+    move/from16 p4, v5
+
+    move v15, v6
+
+    aget-wide v5, v10, v14
+
+    double-to-float v5, v5
+
+    const/4 v6, 0x1
+
+    if-eq v14, v6, :cond_b4
+
+    const/4 v6, 0x2
+
+    if-eq v14, v6, :cond_b1
+
+    const/4 v6, 0x3
+
+    if-eq v14, v6, :cond_ae
+
+    const/4 v6, 0x4
+
+    if-eq v14, v6, :cond_aa
+
+    const/4 v5, 0x5
+
+    if-eq v14, v5, :cond_a5
+
+    :goto_a0
+    move/from16 v5, p4
+
+    move v10, v8
+
+    :goto_a3
+    move v6, v15
+
+    goto :goto_ba
+
+    :cond_a5
+    move/from16 v5, p4
+
+    move v10, v8
+
+    move v13, v9
+
+    goto :goto_a3
+
+    :cond_aa
+    move v6, v5
+
+    move v10, v8
+
+    move v12, v9
+
+    goto :goto_b8
+
+    :cond_ae
+    move v10, v8
+
+    move v11, v9
+
+    goto :goto_a3
+
+    :cond_b1
+    move v4, v5
+
+    move v10, v9
+
+    goto :goto_b7
+
+    :cond_b4
+    move v2, v5
+
+    move v10, v8
+
+    move v7, v9
+
+    :goto_b7
+    move v6, v15
+
+    :goto_b8
+    move/from16 v5, p4
+
+    :goto_ba
+    add-int/lit8 v14, v14, 0x1
+
+    const/4 v9, 0x1
+
+    goto :goto_52
+
+    :cond_be
+    move/from16 p4, v5
+
+    move v15, v6
+
+    move v8, v10
+
+    .line 547
+    iget-object v0, v0, Landroidx/constraintlayout/core/motion/MotionPaths;->mRelativeToController:Landroidx/constraintlayout/core/motion/Motion;
+
+    if-eqz v0, :cond_150
+
+    const/4 v6, 0x2
+
+    .line 548
+    new-array v9, v6, [F
+
+    .line 549
+    new-array v10, v6, [F
+
+    move/from16 v6, p1
+
+    float-to-double v14, v6
+
+    .line 551
+    invoke-virtual {v0, v14, v15, v9, v10}, Landroidx/constraintlayout/core/motion/Motion;->getCenter(D[F[F)V
+
+    .line 552
+    aget v0, v9, v16
+
+    const/16 v19, 0x1
+
+    .line 553
+    aget v6, v9, v19
+
+    .line 558
+    aget v9, v10, v16
+
+    .line 559
+    aget v10, v10, v19
+
+    float-to-double v14, v0
+
+    move/from16 p1, v6
+
+    const/high16 p0, 0x40000000    # 2.0f
+
+    float-to-double v5, v7
+
+    float-to-double v7, v8
+
+    .line 562
+    invoke-static {v7, v8}, Ljava/lang/Math;->sin(D)D
+
+    move-result-wide v17
+
+    mul-double v17, v17, v5
+
+    add-double v14, v14, v17
+
+    div-float v0, v11, p0
+
+    move-wide/from16 v17, v5
+
+    float-to-double v5, v0
+
+    sub-double/2addr v14, v5
+
+    double-to-float v0, v14
+
+    move/from16 v5, p1
+
+    float-to-double v5, v5
+
+    .line 563
+    invoke-static {v7, v8}, Ljava/lang/Math;->cos(D)D
+
+    move-result-wide v14
+
+    mul-double v14, v14, v17
+
+    sub-double/2addr v5, v14
+
+    div-float v14, v12, p0
+
+    float-to-double v14, v14
+
+    sub-double/2addr v5, v14
+
+    double-to-float v5, v5
+
+    float-to-double v14, v9
+
+    move v9, v5
+
+    float-to-double v5, v2
+
+    .line 564
+    invoke-static {v7, v8}, Ljava/lang/Math;->sin(D)D
+
+    move-result-wide v20
+
+    mul-double v20, v20, v5
+
+    add-double v14, v14, v20
+
+    invoke-static {v7, v8}, Ljava/lang/Math;->cos(D)D
+
+    move-result-wide v20
+
+    mul-double v20, v20, v17
+
+    move-wide/from16 p0, v5
+
+    float-to-double v4, v4
+
+    mul-double v20, v20, v4
+
+    add-double v14, v14, v20
+
+    double-to-float v2, v14
+
+    float-to-double v14, v10
+
+    .line 565
+    invoke-static {v7, v8}, Ljava/lang/Math;->cos(D)D
+
+    move-result-wide v20
+
+    mul-double v20, v20, p0
+
+    sub-double v14, v14, v20
+
+    invoke-static {v7, v8}, Ljava/lang/Math;->sin(D)D
+
+    move-result-wide v6
+
+    mul-double v6, v6, v17
+
+    mul-double/2addr v6, v4
+
+    add-double/2addr v14, v6
+
+    double-to-float v4, v14
+
+    .line 570
+    array-length v5, v3
+
+    const/4 v6, 0x2
+
+    if-lt v5, v6, :cond_137
+
+    float-to-double v5, v2
+
+    .line 571
+    aput-wide v5, v3, v16
+
+    float-to-double v5, v4
+
+    const/16 v19, 0x1
+
+    .line 572
+    aput-wide v5, v3, v19
+
+    .line 574
+    :cond_137
+    invoke-static {v13}, Ljava/lang/Float;->isNaN(F)Z
+
+    move-result v3
+
+    if-nez v3, :cond_14d
+
+    float-to-double v5, v13
+
+    float-to-double v3, v4
+
+    float-to-double v7, v2
+
+    .line 575
+    invoke-static {v3, v4, v7, v8}, Ljava/lang/Math;->atan2(DD)D
+
+    move-result-wide v2
+
+    invoke-static {v2, v3}, Ljava/lang/Math;->toDegrees(D)D
+
+    move-result-wide v2
+
+    add-double/2addr v5, v2
+
+    double-to-float v2, v5
+
+    .line 576
+    invoke-virtual {v1, v2}, Landroidx/constraintlayout/core/motion/MotionWidget;->setRotationZ(F)V
+
+    :cond_14d
+    move v7, v0
+
+    move v10, v9
+
+    goto :goto_171
+
+    :cond_150
+    const/high16 p0, 0x40000000    # 2.0f
+
+    .line 581
+    invoke-static {v13}, Ljava/lang/Float;->isNaN(F)Z
+
+    move-result v0
+
+    if-nez v0, :cond_170
+
+    div-float v5, p4, p0
+
+    add-float/2addr v2, v5
+
+    div-float v6, v15, p0
+
+    add-float/2addr v4, v6
+
+    float-to-double v5, v13
+
+    float-to-double v3, v4
+
+    float-to-double v9, v2
+
+    .line 591
+    invoke-static {v3, v4, v9, v10}, Ljava/lang/Math;->atan2(DD)D
+
+    move-result-wide v2
+
+    invoke-static {v2, v3}, Ljava/lang/Math;->toDegrees(D)D
+
+    move-result-wide v2
+
+    add-double/2addr v5, v2
+
+    add-double v2, v17, v5
+
+    double-to-float v0, v2
+
+    .line 592
+    invoke-virtual {v1, v0}, Landroidx/constraintlayout/core/motion/MotionWidget;->setRotationZ(F)V
+
+    :cond_170
+    move v10, v8
+
+    :goto_171
+    const/high16 v0, 0x3f000000    # 0.5f
+
+    add-float/2addr v7, v0
+
+    float-to-int v2, v7
+
+    add-float/2addr v10, v0
+
+    float-to-int v0, v10
+
+    add-float/2addr v7, v11
+
+    float-to-int v3, v7
+
+    add-float/2addr v10, v12
+
+    float-to-int v4, v10
+
+    .line 616
+    invoke-virtual {v1, v2, v0, v3, v4}, Landroidx/constraintlayout/core/motion/MotionWidget;->layout(IIII)V
+
+    return-void
+.end method
+
+.method public setupRelative(Landroidx/constraintlayout/core/motion/Motion;Landroidx/constraintlayout/core/motion/MotionPaths;)V
+    .registers 8
+
+    .line 181
+    iget v0, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->x:F
+
+    iget v1, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->width:F
+
+    const/high16 v2, 0x40000000    # 2.0f
+
+    div-float/2addr v1, v2
+
+    add-float/2addr v0, v1
+
+    iget v1, p2, Landroidx/constraintlayout/core/motion/MotionPaths;->x:F
+
+    sub-float/2addr v0, v1
+
+    iget v1, p2, Landroidx/constraintlayout/core/motion/MotionPaths;->width:F
+
+    div-float/2addr v1, v2
+
+    sub-float/2addr v0, v1
+
+    float-to-double v0, v0
+
+    .line 182
+    iget v3, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->y:F
+
+    iget v4, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->height:F
+
+    div-float/2addr v4, v2
+
+    add-float/2addr v3, v4
+
+    iget v4, p2, Landroidx/constraintlayout/core/motion/MotionPaths;->y:F
+
+    sub-float/2addr v3, v4
+
+    iget p2, p2, Landroidx/constraintlayout/core/motion/MotionPaths;->height:F
+
+    div-float/2addr p2, v2
+
+    sub-float/2addr v3, p2
+
+    float-to-double v2, v3
+
+    .line 183
+    iput-object p1, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mRelativeToController:Landroidx/constraintlayout/core/motion/Motion;
+
+    .line 185
+    invoke-static {v2, v3, v0, v1}, Ljava/lang/Math;->hypot(DD)D
+
+    move-result-wide p1
+
+    double-to-float p1, p1
+
+    iput p1, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->x:F
+
+    .line 186
+    iget p1, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mRelativeAngle:F
+
+    invoke-static {p1}, Ljava/lang/Float;->isNaN(F)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_3d
+
+    .line 187
+    invoke-static {v2, v3, v0, v1}, Ljava/lang/Math;->atan2(DD)D
+
+    move-result-wide p1
+
+    const-wide v0, 0x3ff921fb54442d18L    # 1.5707963267948966
+
+    add-double/2addr p1, v0
+
+    double-to-float p1, p1
+
+    iput p1, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->y:F
+
+    return-void
+
+    .line 189
+    :cond_3d
+    iget p1, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->mRelativeAngle:F
+
+    float-to-double p1, p1
+
+    invoke-static {p1, p2}, Ljava/lang/Math;->toRadians(D)D
+
+    move-result-wide p1
+
+    double-to-float p1, p1
+
+    iput p1, p0, Landroidx/constraintlayout/core/motion/MotionPaths;->y:F
+
+    return-void
+.end method

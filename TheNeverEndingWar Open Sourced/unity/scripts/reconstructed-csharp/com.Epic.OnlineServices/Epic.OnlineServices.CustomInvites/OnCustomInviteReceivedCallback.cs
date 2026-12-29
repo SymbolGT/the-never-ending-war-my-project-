@@ -1,0 +1,5 @@
+
+namespace Epic.OnlineServices.CustomInvites;
+
+[Token(Token = "0x2000643")]
+public delegate void OnCustomInviteReceivedCallback(ref OnCustomInviteReceivedCallbackInfo data);

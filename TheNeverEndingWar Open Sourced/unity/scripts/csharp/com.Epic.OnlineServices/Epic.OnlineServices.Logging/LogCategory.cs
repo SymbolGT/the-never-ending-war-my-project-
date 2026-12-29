@@ -1,0 +1,76 @@
+using Cpp2ILInjected;
+
+namespace Epic.OnlineServices.Logging;
+
+[Token(Token = "0x20003CE")]
+public enum LogCategory
+{
+	[Token(Token = "0x4000ADD")]
+	Core = 0,
+	[Token(Token = "0x4000ADE")]
+	Auth = 1,
+	[Token(Token = "0x4000ADF")]
+	Friends = 2,
+	[Token(Token = "0x4000AE0")]
+	Presence = 3,
+	[Token(Token = "0x4000AE1")]
+	UserInfo = 4,
+	[Token(Token = "0x4000AE2")]
+	HttpSerialization = 5,
+	[Token(Token = "0x4000AE3")]
+	Ecom = 6,
+	[Token(Token = "0x4000AE4")]
+	P2P = 7,
+	[Token(Token = "0x4000AE5")]
+	Sessions = 8,
+	[Token(Token = "0x4000AE6")]
+	RateLimiter = 9,
+	[Token(Token = "0x4000AE7")]
+	PlayerDataStorage = 10,
+	[Token(Token = "0x4000AE8")]
+	Analytics = 11,
+	[Token(Token = "0x4000AE9")]
+	Messaging = 12,
+	[Token(Token = "0x4000AEA")]
+	Connect = 13,
+	[Token(Token = "0x4000AEB")]
+	Overlay = 14,
+	[Token(Token = "0x4000AEC")]
+	Achievements = 15,
+	[Token(Token = "0x4000AED")]
+	Stats = 16,
+	[Token(Token = "0x4000AEE")]
+	Ui = 17,
+	[Token(Token = "0x4000AEF")]
+	Lobby = 18,
+	[Token(Token = "0x4000AF0")]
+	Leaderboards = 19,
+	[Token(Token = "0x4000AF1")]
+	Keychain = 20,
+	[Token(Token = "0x4000AF2")]
+	IntegratedPlatform = 21,
+	[Token(Token = "0x4000AF3")]
+	TitleStorage = 22,
+	[Token(Token = "0x4000AF4")]
+	Mods = 23,
+	[Token(Token = "0x4000AF5")]
+	AntiCheat = 24,
+	[Token(Token = "0x4000AF6")]
+	Reports = 25,
+	[Token(Token = "0x4000AF7")]
+	Sanctions = 26,
+	[Token(Token = "0x4000AF8")]
+	ProgressionSnapshots = 27,
+	[Token(Token = "0x4000AF9")]
+	Kws = 28,
+	[Token(Token = "0x4000AFA")]
+	Rtc = 29,
+	[Token(Token = "0x4000AFB")]
+	RTCAdmin = 30,
+	[Token(Token = "0x4000AFC")]
+	CustomInvites = 31,
+	[Token(Token = "0x4000AFD")]
+	Http = 41,
+	[Token(Token = "0x4000AFE")]
+	AllCategories = 2147483647
+}
